@@ -28,7 +28,7 @@ SDF模型的关键特性是其可预测性。每个actor（计算节点）有固
 - 计算时间：$t_{comp}(v_i)$
 - 输入数据量：$d_{in}(v_i)$
 - 输出数据量：$d_{out}(v_i)$
-- 资源需求：$r(v_i) = \{r_{alu}, r_{mem}, r_{noc}\}$
+- 资源需求：$$r(v_i) = \{r_{alu}, r_{mem}, r_{noc}\}$$
 
 调度目标是找到一个映射函数 $\phi: V \rightarrow (P, T)$，将每个节点映射到处理器 $P$ 和时间槽 $T$，使得：
 
@@ -81,7 +81,7 @@ $$priority(v_i) = \alpha \cdot CP(v_i) + \beta \cdot \frac{r(v_i)}{R_{avg}} + \g
    7. 更新ready_list
 ```
 
-贪心调度的时间复杂度为 $O(|V|^2 \cdot P)$，其中 $|V|$ 是节点数，$P$ 是处理器数。为了加速调度，编译器使用增量式数据结构维护可用资源和就绪节点。例如，使用区间树（Interval Tree）跟踪每个处理器的空闲时间段，使用优先队列维护就绪节点，这些优化将实际复杂度降低到 $O(|V| \log |V| \cdot P)$。
+贪心调度的时间复杂度为 $$O(\vert V\vert ^2 \cdot P)$$，其中 $$\vert V\vert $$ 是节点数，$P$ 是处理器数。为了加速调度，编译器使用增量式数据结构维护可用资源和就绪节点。例如，使用区间树（Interval Tree）跟踪每个处理器的空闲时间段，使用优先队列维护就绪节点，这些优化将实际复杂度降低到 $$O(\vert V\vert  \log \vert V\vert  \cdot P)$$。
 
 **阶段3：模拟退火优化**
 
@@ -173,12 +173,12 @@ $$bank\_id = (addr / block\_size) \mod P$$
 
 素数哈希的理论基础是数论中的均匀分布定理。当地址模式具有固定步长时（如遍历矩阵的行或列），素数模可以保证访问均匀分布到所有bank。相比之下，如果bank数是2的幂，某些访问模式会导致严重的bank冲突。TSP选择144个bank而非128或256，正是为了利用这一数学特性。
 
-实际应用中，编译器还会根据访问模式进行**自适应bank映射**。对于已知的访问模式（如矩阵转置、FFT蝶形运算），编译器使用专门的映射函数避免冲突。例如，对于stride-2访问模式，使用XOR哈希：$bank\_id = ((addr >> log\_block\_size) \oplus (addr >> (log\_block\_size + 7))) \mod P$。这种自适应策略可以将特定模式的bank冲突率降低到1%以下。
+实际应用中，编译器还会根据访问模式进行**自适应bank映射**。对于已知的访问模式（如矩阵转置、FFT蝶形运算），编译器使用专门的映射函数避免冲突。例如，对于stride-2访问模式，使用XOR哈希：$$bank\_id = ((addr >> log\_block\_size) \oplus (addr >> (log\_block\_size + 7))) \mod P$$。这种自适应策略可以将特定模式的bank冲突率降低到1%以下。
 
 Bank冲突的性能影响可以量化为：
 $$T_{access} = T_{base} \times (1 + conflict\_rate \times (queue\_depth - 1))$$
 
-其中 $conflict\_rate$ 是冲突概率，$queue\_depth$ 是bank的请求队列深度。优化目标是将 $conflict\_rate$ 控制在5%以下。
+其中 $$conflict\_rate$$ 是冲突概率，$$queue\_depth$$ 是bank的请求队列深度。优化目标是将 $$conflict\_rate$$ 控制在5%以下。
 
 **数据布局变换**
 
@@ -256,13 +256,13 @@ $$Attention(Q,K,V) = softmax(\frac{QK^T}{\sqrt{d_k}})V$$
 
 转换为DFG节点序列：
 1. $n_1$: GEMM($Q$, $K^T$) → $S$
-2. $n_2$: Scale($S$, $1/\sqrt{d_k}$) → $S'$
-3. $n_3$: Softmax($S'$) → $A$
+2. $n_2$: Scale($S$, $1/\sqrt{d_k}$) → $$S'$$
+3. $n_3$: Softmax($$S'$$) → $A$
 4. $n_4$: GEMM($A$, $V$) → $O$
 
 数据依赖边：
 - $(n_1, n_2)$: 传输 $S$ 矩阵
-- $(n_2, n_3)$: 传输 $S'$ 矩阵
+- $(n_2, n_3)$: 传输 $$S'$$ 矩阵
 - $(n_3, n_4)$: 传输 $A$ 矩阵
 
 **关键路径分析**
@@ -452,7 +452,7 @@ for i in range(M):
 局部性评分：
 $$locality\_score = \frac{consecutive\_accesses}{total\_accesses} \times cache\_hit\_rate$$
 
-选择使 $locality\_score$ 最大的循环顺序。
+选择使 $$locality\_score$$ 最大的循环顺序。
 
 ## 12.3 自动并行化
 
@@ -519,7 +519,7 @@ $$\eta_{batch} = \frac{T_{seq}}{T_{parallel} \times P} = \frac{B \times t_{singl
 输出分片：将输出特征图划分为多个tile
 $$Output[h_s:h_e][w_s:w_e] = Conv(Input[h_s-p:h_e+p][w_s-p:w_e+p], Weight)$$
 
-其中 $p = \lfloor kernel\_size / 2 \rfloor$ 是padding。
+其中 $$p = \lfloor kernel\_size / 2 \rfloor$$ 是padding。
 
 Halo交换开销：
 $$overhead_{halo} = 2p \times (tile\_height + tile\_width) \times channels \times sizeof(fp16)$$
@@ -541,11 +541,11 @@ TSP流水线并行的独特之处在于其**时钟级同步**（Clock-level Sync
 
 目标：均衡各阶段计算时间，最小化流水线延迟。阶段划分是流水线并行的关键，不均衡的划分会导致某些阶段成为瓶颈，降低整体吞吐量。TSP编译器使用动态规划算法寻找最优划分，同时考虑计算时间、内存容量和通信开销等多个约束：
 
-给定 $L$ 层网络，划分为 $P$ 个阶段，优化目标：
+给定 $L$ 层网络，划分为 $$P$$ 个阶段，优化目标：
 
 $$\min \max_{p \in [1,P]} \sum_{l \in stage_p} t_l$$
 
-约束：$\sum_{l \in stage_p} m_l \leq M_{per\_stage}$
+约束：$$\sum_{l \in stage_p} m_l \leq M_{per\_stage}$$
 
 使用动态规划求解：
 $$DP[i][p] = \min_{j<i} \{\max(DP[j][p-1], \sum_{k=j+1}^{i} t_k)\}$$
@@ -680,8 +680,8 @@ $$Cost_{total} = \alpha \cdot T_{compute} + \beta \cdot T_{comm} + \gamma \cdot 
 
 使用强化学习搜索最优并行策略：
 
-状态空间：$S = \{data\_parallel, tensor\_parallel, pipeline\_parallel\}$
-动作空间：$A = \{increase, decrease, maintain\}$ for each dimension
+状态空间：$$S = \{data\_parallel, tensor\_parallel, pipeline\_parallel\}$$
+动作空间：$$A = \{increase, decrease, maintain\}$$ for each dimension
 奖励函数：$R = -Cost_{total}$
 
 搜索算法：
@@ -718,7 +718,7 @@ $$imbalance = \frac{\max_p(workload_p) - \min_p(workload_p)}{avg(workload)}$$
 **关键要点回顾：**
 
 1. **静态调度算法**：TSP采用编译时完全确定的调度策略，通过精确的硬件建模和约束优化，生成时钟级精确的执行计划。核心公式包括：
-   - 调度目标函数：$\min \max_{v_i \in V} \{T(v_i) + t_{comp}(v_i)\}$
+   - 调度目标函数：$$\min \max_{v_i \in V} \{T(v_i) + t_{comp}(v_i)\}$$
    - 依赖约束：$T(v_j) \geq T(v_i) + t_{comp}(v_i) + t_{comm}(v_i, v_j)$
    - 内存布局优化：$T_m \times T_k + T_k \times T_n + T_m \times T_n \leq SRAM_{size}$
 

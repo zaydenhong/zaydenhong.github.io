@@ -750,7 +750,7 @@ $$T_{runtime} = T_{schedule} + T_{memory\_alloc} + T_{sync} + T_{overhead}$$
 
 其中：
 - $T_{schedule}$：任务调度决策时间（<1μs）
-- $T_{memory\_alloc}$：内存分配时间（<10μs）
+- $$T_{memory\_alloc}$$：内存分配时间（<10μs）
 - $T_{sync}$：同步等待时间（变化较大）
 - $T_{overhead}$：其他管理开销（<5%总时间）
 
@@ -835,7 +835,7 @@ $$T_{min} = \max\left(\frac{\sum T_i}{P}, T_{critical}\right)$$
    融合收益分析：
    $$Speedup = \frac{T_{separate}}{T_{fused}} = \frac{T_{comp1} + T_{mem1} + T_{comp2} + T_{mem2}}{T_{comp1} + T_{comp2} + T_{mem\_fused}}$$
    
-   当$T_{mem\_fused} < T_{mem1} + T_{mem2}$时，融合有效。典型的融合模式包括：
+   当$$T_{mem\_fused} < T_{mem1} + T_{mem2}$$时，融合有效。典型的融合模式包括：
    - Conv-BN-ReLU融合：减少中间结果存储
    - GEMM-Bias-Activation融合：提高计算密度
    - Multi-Head Attention融合：减少矩阵重组开销

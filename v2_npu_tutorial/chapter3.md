@@ -638,7 +638,7 @@ $$\min_{\mathbf{V}} \|Wx - \tilde{W}x\|_2^2 + \lambda R(\mathbf{V})$$
 2. **强化学习方法**：
    - 状态：当前层配置 + 剩余计算预算
    - 动作：选择下一层精度
-   - 奖励：$R = -\alpha \cdot \text{latency} - \beta \cdot \text{accuracy_loss}$
+   - 奖励：$$R = -\alpha \cdot \text{latency} - \beta \cdot \text{accuracy\_loss}$$
 
 3. **梯度驱动搜索**：
    将精度选择建模为可微分问题：
@@ -786,7 +786,7 @@ $$\min_{\mathbf{V}} \|Wx - \tilde{W}x\|_2^2 + \lambda R(\mathbf{V})$$
 - nvfp4数值表示：$x = (-1)^S \times 2^{E-bias} \times (1 + M \times 2^{-1})$
 - 2:4稀疏压缩率：实际存储效率60-65%，计算减少50%
 - 量化误差界：$\epsilon_{rel} \leq 25\%$（nvfp4）
-- 误差传播：$\epsilon_{output} \approx \sum_{l=1}^{L} \prod_{k=l+1}^{L} \|W_k\| \cdot \epsilon_l$
+- 误差传播：$$\epsilon_{output} \approx \sum_{l=1}^{L} \prod_{k=l+1}^{L} \Vert W_k\Vert  \cdot \epsilon_l$$
 
 **设计权衡**：
 - 精度vs性能：nvfp4提供4倍吞吐提升，精度损失1-3%

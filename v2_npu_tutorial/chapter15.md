@@ -50,7 +50,7 @@ $$\eta_{batch} = 1 - \frac{T_{switch}}{T_{batch} + T_{switch}}$$
 稀疏性对计算模型的影响也不容忽视。对于2:4结构化稀疏，理论上可以获得2倍加速，但实际效果取决于硬件实现：
 $$T_{compute\_sparse} = \frac{2MNK \cdot (1-s)}{P_{sparse} \cdot f \cdot \eta_{util\_sparse}}$$
 
-其中$s$是稀疏率（对于2:4稀疏，$s=0.5$），$P_{sparse}$是支持稀疏的MAC单元数，$\eta_{util\_sparse}$考虑了稀疏索引和不规则访问的开销。实践中，由于索引开销和负载不均衡，2:4稀疏的实际加速比通常在1.3-1.7倍之间。
+其中$s$是稀疏率（对于2:4稀疏，$s=0.5$），$P_{sparse}$是支持稀疏的MAC单元数，$$\eta_{util\_sparse}$$考虑了稀疏索引和不规则访问的开销。实践中，由于索引开销和负载不均衡，2:4稀疏的实际加速比通常在1.3-1.7倍之间。
 
 #### 1.1.2 存储带宽模型
 
@@ -172,12 +172,12 @@ NPU仿真器的核心架构包括指令流水线、执行单元和存储子系�
 - **分支预测准确率**：对于包含控制流的内核，分支预测失败会导致流水线冲刷
 
 **计算单元指标**：
-- **MAC利用率**：$\eta_{MAC} = \frac{Active\_MACs}{Total\_MACs \times Cycles}$
-- **计算密度**：$Compute\_Density = \frac{FLOPs}{Cycles \times Peak\_FLOPs}$
+- **MAC利用率**：$$\eta_{MAC} = \frac{Active\_MACs}{Total\_MACs \times Cycles}$$
+- **计算密度**：$$Compute\_Density = \frac{FLOPs}{Cycles \times Peak\_FLOPs}$$
 - **流水线气泡**：由于数据依赖或资源冲突导致的空闲周期
 
 **存储系统指标**：
-- **缓存命中率**：各级缓存的命中率，$Hit\_Rate_L = \frac{Hits_L}{Hits_L + Misses_L}$
+- **缓存命中率**：各级缓存的命中率，$$Hit\_Rate_L = \frac{Hits_L}{Hits_L + Misses_L}$$
 - **带宽利用率**：$\eta_{mem} = \frac{BW_{actual}}{BW_{peak}}$
 - **访问延迟分布**：不同延迟区间的访问次数分布
 - **Bank冲突率**：多个访问竞争同一Bank的概率

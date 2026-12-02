@@ -20,7 +20,7 @@ $$S_{t+1} = f(S_t, I_t)$$
 
 $$O_i = g_i(I_{i,1}, I_{i,2}, ..., I_{i,k})$$
 
-其中操作$i$的输出$O_i$仅依赖于其输入集合$\{I_{i,j}\}$，与全局状态无关。这种无状态计算模型消除了指令间的人为顺序约束，使得所有数据独立的操作可以并发执行。
+其中操作$i$的输出$O_i$仅依赖于其输入集合$$\{I_{i,j}\}$$，与全局状态无关。这种无状态计算模型消除了指令间的人为顺序约束，使得所有数据独立的操作可以并发执行。
 
 指令级并行度(ILP)的理论上界由数据依赖图的宽度决定。设图$G=(V,E)$的反链(antichain)集合为$\mathcal{A}$，则最大并行度：
 
@@ -38,7 +38,7 @@ $$P_{MHA} = 8 \times 3 \times d_{model} \times d_k = 24 \times 512 \times 64 = 7
 
 $$\forall x \in X: f^n(x) = f(x), n \geq 1$$
 
-这种确定性对于安全关键应用（如自动驾驶）至关重要，因为它简化了系统验证和认证过程。形式化验证的状态空间从指数级$O(2^{|S|})$降低到多项式级$O(|V| \cdot |E|)$，其中$|S|$是状态空间大小，$|V|$和$|E|$分别是节点和边的数量。此外，确定性执行还带来了功耗优化的机会，因为编译器可以精确预测每个单元的活动时间，从而实现激进的时钟门控和功耗管理策略。
+这种确定性对于安全关键应用（如自动驾驶）至关重要，因为它简化了系统验证和认证过程。形式化验证的状态空间从指数级$$O(2^{\vert S\vert })$$降低到多项式级$$O(\vert V\vert  \cdot \vert E\vert )$$，其中$$\vert S\vert $$是状态空间大小，$$\vert V\vert $$和$$\vert E\vert $$分别是节点和边的数量。此外，确定性执行还带来了功耗优化的机会，因为编译器可以精确预测每个单元的活动时间，从而实现激进的时钟门控和功耗管理策略。
 
 确定性的价值在自动驾驶场景中尤为突出。考虑一个紧急制动场景，系统必须在检测到障碍物后的100ms内做出反应。在非确定性系统中，由于缓存未命中、DRAM刷新、操作系统调度等因素，同样的感知-决策-控制流程可能在50-150ms之间变化。这种不确定性要求系统按最坏情况设计，导致过度保守。而数据流架构的确定性执行可以保证：
 
@@ -67,8 +67,8 @@ $$v = (id, op, I, O, \tau, \sigma)$$
 其中：
 - $id$：节点唯一标识符
 - $op \in \mathcal{F}$：节点执行的操作函数
-- $I = \{i_1, i_2, ..., i_m\}$：输入端口集合
-- $O = \{o_1, o_2, ..., o_n\}$：输出端口集合
+- $$I = \{i_1, i_2, ..., i_m\}$$：输入端口集合
+- $$O = \{o_1, o_2, ..., o_n\}$$：输出端口集合
 - $\tau: I \cup O \rightarrow \mathcal{T}$：端口类型映射
 - $\sigma$：节点状态（对于有状态节点）
 
@@ -81,10 +81,10 @@ $$v = (id, op, I, O, \tau, \sigma)$$
 
 2. **复合节点(Composite Nodes)**：由多个原子操作组成
    - SIMD节点：$f_{simd}: \mathbb{R}^{n \times k} \rightarrow \mathbb{R}^{m \times k}$
-   - 张量节点：$f_{tensor}: \mathbb{R}^{d_1 \times ... \times d_n} \rightarrow \mathbb{R}^{e_1 \times ... \times e_m}$
+   - 张量节点：$$f_{tensor}: \mathbb{R}^{d_1 \times ... \times d_n} \rightarrow \mathbb{R}^{e_1 \times ... \times e_m}$$
 
 3. **算子节点(Operator Nodes)**：深度学习专用操作
-   - 卷积节点：$f_{conv}: \mathbb{R}^{B \times C \times H \times W} \times \mathbb{R}^{K \times C \times R \times S} \rightarrow \mathbb{R}^{B \times K \times H' \times W'}$
+   - 卷积节点：$$f_{conv}: \mathbb{R}^{B \times C \times H \times W} \times \mathbb{R}^{K \times C \times R \times S} \rightarrow \mathbb{R}^{B \times K \times H' \times W'}$$
    - 注意力节点：$f_{attn}: \mathbb{R}^{B \times N \times D} \rightarrow \mathbb{R}^{B \times N \times D}$
 
 4. **控制节点(Control Nodes)**：管理执行流
@@ -97,10 +97,10 @@ $$v = (id, op, I, O, \tau, \sigma)$$
 
 1. **输入端口(Input Ports)**：接收操作数，每个端口$i_j$定义为：
    $$i_j = (type_j, width_j, rate_j, policy_j)$$
-   - $type_j \in \{scalar, vector, tensor\}$：数据结构类型
-   - $width_j \in \{8, 16, 32, 64\}$：位宽
+   - $$type_j \in \{scalar, vector, tensor\}$$：数据结构类型
+   - $$width_j \in \{8, 16, 32, 64\}$$：位宽
    - $rate_j \in \mathbb{Q}^+$：消费速率（令牌/周期）
-   - $policy_j \in \{blocking, non\text{-}blocking\}$：阻塞策略
+   - $$policy_j \in \{blocking, non\text{-}blocking\}$$：阻塞策略
 
 2. **输出端口(Output Ports)**：产生结果，支持多播
    $$o_k = (type_k, width_k, rate_k, fanout_k)$$
@@ -115,16 +115,16 @@ $$v = (id, op, I, O, \tau, \sigma)$$
 4. **计算函数(Compute Function)**：定义操作语义
    $$f_v: \prod_{j=1}^{|I|} \mathcal{T}(i_j) \rightarrow \prod_{k=1}^{|O|} \mathcal{T}(o_k)$$
    
-   延迟模型：$d(v) = d_{fixed} + d_{variable}(|data|)$
+   延迟模型：$$d(v) = d_{fixed} + d_{variable}(\vert data\vert )$$
 
 节点的粒度选择是设计中的关键权衡，可以通过成本模型量化：
 
 $$Cost(g) = \alpha \cdot Complexity(g) + \beta \cdot Overhead(g) - \gamma \cdot Parallelism(g)$$
 
 其中：
-- $Complexity(g) = |V_g| + |E_g|$：图复杂度
-- $Overhead(g) = \sum_{e \in E_g} latency(e) + \sum_{v \in V_g} schedule\_cost(v)$：调度开销
-- $Parallelism(g) = \frac{\sum_{v \in V_g} work(v)}{critical\_path(g)}$：可获得的并行度
+- $$Complexity(g) = \vert V_g\vert  + \vert E_g\vert $$：图复杂度
+- $$Overhead(g) = \sum_{e \in E_g} latency(e) + \sum_{v \in V_g} schedule\_cost(v)$$：调度开销
+- $$Parallelism(g) = \frac{\sum_{v \in V_g} work(v)}{critical\_path(g)}$$：可获得的并行度
 
 实际设计中，粒度选择还需考虑目标硬件的特性。以200 TOPS的NPU设计为例，假设有1000个MAC单元，每个运行在1GHz。若采用细粒度设计（每个MAC作为一个节点），图规模达到$10^6$节点级别，编译时间可能超过小时。若采用粗粒度设计（整个矩阵乘法作为节点），虽然图规模降到$10^2$级别，但失去了细粒度调度的灵活性。实践中的最优选择通常是中等粒度，如将$32 \times 32$的矩阵块作为基本节点，这样既保持了合理的图规模（$10^3-10^4$节点），又能有效利用硬件并行性。
 
@@ -149,13 +149,13 @@ $$e = (src, dst, type, capacity, latency, policy)$$
 其中：
 - $src, dst \in V$：源节点和目标节点
 - $type \in \mathcal{T}$：传输的数据类型
-- $capacity \in \mathbb{N} \cup \{\infty\}$：缓冲容量
+- $$capacity \in \mathbb{N} \cup \{\infty\}$$：缓冲容量
 - $latency \in \mathbb{R}^+$：传输延迟
-- $policy \in \{FIFO, LIFO, priority\}$：调度策略
+- $$policy \in \{FIFO, LIFO, priority\}$$：调度策略
 
 **类型系统设计**
 
-数据类型系统的复杂度影响硬件开销和编译效率。静态类型系统的类型检查复杂度为$O(|E|)$，而动态类型系统需要运行时开销：
+数据类型系统的复杂度影响硬件开销和编译效率。静态类型系统的类型检查复杂度为$$O(\vert E\vert )$$，而动态类型系统需要运行时开销：
 
 $$Overhead_{dynamic} = \sum_{e \in E} (metadata\_size(e) \times frequency(e))$$
 
@@ -173,7 +173,7 @@ $$Latency(B) = \begin{cases}
 \frac{\Delta_{rate} \times T_{burst} - B}{throughput} & \text{otherwise}
 \end{cases}$$
 
-$\Delta_{rate} = |production\_rate - consumption\_rate|$是速率差异。
+$$\Delta_{rate} = \vert production\_rate - consumption\_rate\vert $$是速率差异。
 
 **传输延迟分析**
 
@@ -182,11 +182,11 @@ $$L_{e2e} = L_{prop} + L_{trans} + L_{queue} + L_{proc}$$
 
 其中：
 - $L_{prop} = \frac{distance}{c_{signal}}$：物理传播延迟
-- $L_{trans} = \frac{data\_size}{bandwidth}$：传输延迟  
+- $$L_{trans} = \frac{data\_size}{bandwidth}$$：传输延迟
 - $L_{queue} = \frac{\lambda}{\mu(\mu - \lambda)}$：排队延迟（M/M/1模型）
 - $L_{proc}$：处理延迟
 
-在片上网络中，Manhattan距离$d = |x_1 - x_2| + |y_1 - y_2|$决定了跳数，每跳延迟约1-2个周期。
+在片上网络中，Manhattan距离$$d = \vert x_1 - x_2\vert  + \vert y_1 - y_2\vert $$决定了跳数，每跳延迟约1-2个周期。
 
 延迟优化在实时系统中至关重要。以自动驾驶的传感器融合为例，相机数据（30fps，延迟33ms）、LiDAR数据（10Hz，延迟100ms）和Radar数据（20Hz，延迟50ms）需要时间对齐。数据流架构可以通过精确的延迟控制实现同步：
 
@@ -211,12 +211,12 @@ $$\mathcal{F}: V \times \mathcal{S} \rightarrow \{true, false\}$$
 2. **松散触发（Lenient Firing）**：
    $$\mathcal{F}_{lenient}(v, s) = \bigvee_{S \subseteq inputs(v), |S| \geq k} \bigwedge_{i \in S} available(i, s)$$
    
-   其中$k$是最小输入数。硬件复杂度：$O(\binom{|inputs|}{k})$
+   其中$k$是最小输入数。硬件复杂度：$$O(\binom{\vert inputs\vert }{k})$$
 
 3. **条件触发（Conditional Firing）**：
    $$\mathcal{F}_{cond}(v, s) = predicate(data\_values(inputs(v))) \land \mathcal{F}_{strict}(v, s)$$
    
-   分支预测准确率影响：$IPC_{effective} = IPC_{ideal} \times (1 - penalty \times miss\_rate)$
+   分支预测准确率影响：$$IPC_{effective} = IPC_{ideal} \times (1 - penalty \times miss\_rate)$$
 
 4. **周期触发（Periodic Firing）**：
    $$\mathcal{F}_{periodic}(v, s) = (clock(s) \mod period(v) = 0)$$
@@ -244,12 +244,12 @@ $$\mathcal{F}: V \times \mathcal{S} \rightarrow \{true, false\}$$
 假设输入到达时间：$t_a = 0, t_b = 1, t_c = 0$，操作延迟：$d_{add} = 2, d_{mul} = 3$
 
 执行调度：
-- $t_{add\_start} = \max(t_a, t_b) = 1$
-- $t_{temp} = t_{add\_start} + d_{add} = 3$
-- $t_{mul\_start} = \max(t_{temp}, t_c) = 3$
-- $t_z = t_{mul\_start} + d_{mul} = 6$
+- $$t_{add\_start} = \max(t_a, t_b) = 1$$
+- $$t_{temp} = t_{add\_start} + d_{add} = 3$$
+- $$t_{mul\_start} = \max(t_{temp}, t_c) = 3$$
+- $$t_z = t_{mul\_start} + d_{mul} = 6$$
 
-关键路径：$CP = \{b \rightarrow add \rightarrow mul \rightarrow z\}$，长度为$1 + 2 + 3 = 6$
+关键路径：$$CP = \{b \rightarrow add \rightarrow mul \rightarrow z\}$$，长度为$1 + 2 + 3 = 6$
 
 **资源利用率分析**
 
@@ -272,7 +272,7 @@ $$R_{ij} = \begin{cases}
 0 & \text{otherwise}
 \end{cases}$$
 
-传递闭包可通过Floyd-Warshall算法计算，复杂度$O(|V|^3)$。
+传递闭包可通过Floyd-Warshall算法计算，复杂度$$O(\vert V\vert ^3)$$。
 
 **并行性层次分析**
 
@@ -290,7 +290,7 @@ $$R_{ij} = \begin{cases}
 
 2. **数据级并行(Data-Level Parallelism, DLP)**
    
-   对于张量操作$T \in \mathbb{R}^{d_1 \times d_2 \times ... \times d_n}$：
+   对于张量操作$$T \in \mathbb{R}^{d_1 \times d_2 \times ... \times d_n}$$：
    $$DLP = \prod_{i=1}^{n} d_i$$
    
    矩阵乘法$C = A \times B$的并行分解：
@@ -298,7 +298,7 @@ $$R_{ij} = \begin{cases}
    
    可并行的乘累加操作数：$DLP_{GEMM} = M \times N$
    
-   SIMD效率：$\eta_{SIMD} = \frac{vector\_length}{\lceil \frac{data\_size}{vector\_length} \rceil \times vector\_length}$
+   SIMD效率：$$\eta_{SIMD} = \frac{vector\_length}{\lceil \frac{data\_size}{vector\_length} \rceil \times vector\_length}$$
 
 3. **流水线并行(Pipeline Parallelism)**
    
@@ -309,7 +309,7 @@ $$R_{ij} = \begin{cases}
    $$\eta_{pipeline} = \frac{\sum_{i=1}^{L} latency_i}{L \times \max_i latency_i}$$
    
    启动延迟：$T_{startup} = \sum_{i=1}^{L} latency_i$
-   填充率：$Fill\_rate = \frac{N}{N + L - 1}$，其中$N$是处理的数据批次
+   填充率：$$Fill\_rate = \frac{N}{N + L - 1}$$，其中$N$是处理的数据批次
 
 **并行度的定量分析**
 
@@ -1112,7 +1112,7 @@ $$TCO = Cost_{hw} + Cost_{power} \times Years + Cost_{cooling} + Cost_{maintenan
 关键公式回顾：
 - 理想并行度：$P_{ideal} = \frac{\sum_{v \in V} d(v)}{T_{critical}}$
 - 令牌匹配：$fire(n) \iff \forall i \in inputs(n): \exists token_i \text{ with } tag(token_i) = tag_{current}$
-- 带宽需求：$BW_{required} = \frac{OPS \times bytes_{per\_op}}{reuse\_factor}$
+- 带宽需求：$$BW_{required} = \frac{OPS \times bytes_{per\_op}}{reuse\_factor}$$
 - 架构利用率：$\eta = \frac{Ops_{actual}}{Ops_{peak}} \times \frac{1}{1 + \alpha_{overhead}}$
 
 ## 练习题

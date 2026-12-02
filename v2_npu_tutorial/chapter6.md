@@ -35,7 +35,7 @@ nvfp4作为极低精度格式，在自动驾驶推理场景中可以显著降低
 nvfp4数值表示遵循IEEE 754精神但有所简化：
 $$V = (-1)^s \times 2^{e-bias} \times (1 + \frac{m}{2})$$
 
-其中 $s$ 是符号位，$e \in \{0,1,2,3\}$ 是2位指数，$m \in \{0,1\}$ 是1位尾数，bias通常设为1。
+其中 $s$ 是符号位，$$e \in \{0,1,2,3\}$$ 是2位指数，$$m \in \{0,1\}$$ 是1位尾数，bias通常设为1。
 
 完整的nvfp4数值表：
 | 编码 | 符号 | 指数 | 尾数 | 十进制值 |
@@ -688,7 +688,7 @@ Clock Gating条件：
 功耗节省估算：
 $$P_{saved} = P_{dynamic} \times (1 - \eta_{utilization}) \times \alpha_{gating\_efficiency}$$
 
-其中 $\alpha_{gating\_efficiency} \approx 0.9$。
+其中 $$\alpha_{gating\_efficiency} \approx 0.9$$。
 
 ## 本章小结
 

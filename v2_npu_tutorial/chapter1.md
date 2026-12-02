@@ -415,7 +415,7 @@ NPU达到了200倍于CPU、15倍于GPU的能效。这种差距在边缘部署场
 **延迟（Latency）**：单个推理请求从输入到输出的时间
 $$\text{Latency} = \sum_{i=1}^{L} t_{\text{layer}_i} + t_{\text{overhead}}$$
 
-其中 $L$ 是网络层数，$t_{\text{layer}_i}$ 是第 $i$ 层的执行时间，$t_{\text{overhead}}$ 包括数据传输、同步等开销。
+其中 $L$ 是网络层数，$$t_{\text{layer}_i}$$ 是第 $i$ 层的执行时间，$t_{\text{overhead}}$ 包括数据传输、同步等开销。
 
 层执行时间可以进一步分解为：
 $$t_{\text{layer}_i} = \max(t_{\text{compute}}, t_{\text{memory}}) + t_{\text{sync}}$$
@@ -565,7 +565,7 @@ HBM Roofline: 256 GB/s → Ridge at AI = 781 OPs/byte
 **批处理效率模型：**
 $$\text{Efficiency}(B) = \frac{t_{\text{compute}}(B)}{t_{\text{compute}}(B) + t_{\text{overhead}}(B)}$$
 
-其中 $B$ 是批大小，$t_{\text{compute}}$ 是计算时间，$t_{\text{overhead}}$ 包括内存传输和同步开销。
+其中 $B$ 是批大小，$t_{\text{compute}}$ 是计算时间，$$t_{\text{overhead}}$$ 包括内存传输和同步开销。
 
 对于矩阵乘法 $C = AB$，其中 $A \in \mathbb{R}^{B \times M \times K}$，$B \in \mathbb{R}^{K \times N}$：
 - 计算复杂度：$O(BMN K)$

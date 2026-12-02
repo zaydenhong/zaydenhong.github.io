@@ -197,7 +197,7 @@ Bank的物理布局对性能有重要影响。相邻bank之间的布线延迟差
 
 优化方案：
 1. Padding对齐：将宽度从80 padding到84（Bank数的倍数）
-2. 交织存储：$\text{Bank}_{id} = (C \times 7 + H \times 13 + W) \mod N_{banks}$
+2. 交织存储：$$\text{Bank}_{id} = (C \times 7 + H \times 13 + W) \mod N_{banks}$$
 3. 双缓冲：一个buffer用于当前行，另一个预取下一行
 
 这样可将Bank冲突率从15%降低到2%以下。
@@ -225,7 +225,7 @@ $$T_{access} = T_{arbitration} + T_{bank\_access} + T_{routing}$$
 
 典型值（1GHz时钟）：
 - $T_{arbitration}$：1 cycle（简单仲裁）或2-3 cycles（复杂仲裁）
-- $T_{bank\_access}$：1-2 cycles
+- $$T_{bank\_access}$$：1-2 cycles
 - $T_{routing}$：1 cycle（近距离）或2-3 cycles（跨片）
 
 **存储一致性保证**
@@ -990,7 +990,7 @@ $$\text{Credits}_{min} = \lceil \frac{\text{RTT} \times BW}{\text{flit\_size}} \
 
 其中RTT (Round-Trip Time)包括：
 - 前向延迟：$T_{fwd} = T_{router} + T_{link} + T_{deserialize}$
-- 信用返回延迟：$T_{credit} = T_{process} + T_{link\_back}$
+- 信用返回延迟：$$T_{credit} = T_{process} + T_{link\_back}$$
 - 总RTT = $T_{fwd} + T_{credit}$
 
 对于2GHz时钟，128位flit的系统：
@@ -1077,7 +1077,7 @@ $$BW_{effective} = BW_{physical} \times \eta_{total}$$
 $$\eta_{total} = \eta_{protocol} \times \eta_{routing} \times \eta_{congestion} \times \eta_{serialization}$$
 
 各效率因子：
-- $\eta_{protocol} = \frac{\text{payload\_size}}{\text{packet\_size}}$（典型0.8-0.9）
+- $$\eta_{protocol} = \frac{\text{payload\_size}}{\text{packet\_size}}$$（典型0.8-0.9）
 - $\eta_{routing} = 1 - P_{misroute}$（典型0.85-0.95）
 - $\eta_{congestion} = (1 - \rho)^2$（$\rho$是网络负载）
 - $\eta_{serialization} = \frac{W_{flit}}{W_{phit}}$（flit到phit的转换效率）
@@ -1149,11 +1149,11 @@ TPU v4使用3D Torus拓扑的Inter-Chip Interconnect (ICI)：
 5. 虚通道和信用流控是避免死锁和提高利用率的关键机制
 
 关键公式回顾：
-- Roofline平衡点：$AI_{balance} = \frac{\text{Peak\_FLOPS}}{\text{Memory\_BW}}$
+- Roofline平衡点：$$AI_{balance} = \frac{\text{Peak\_FLOPS}}{\text{Memory\_BW}}$$
 - 时间重用度：$R_t = \frac{\text{使用次数}}{\text{加载次数}}$
 - 最优tile大小：$T_{opt} = \sqrt{\frac{S \times \rho \times f_{clk}}{3 \times BW}}$
 - NoC端到端延迟：$L_{total} = L_{header} + L_{router} \times H + L_{link} \times H + L_{contention}$
-- 信用流控：$Credits_{min} = \lceil \frac{RTT \times BW}{flit\_size} \rceil + buffer\_depth$
+- 信用流控：$$Credits_{min} = \lceil \frac{RTT \times BW}{flit\_size} \rceil + buffer\_depth$$
 
 ## 练习题
 
@@ -1194,7 +1194,7 @@ c) Tiling策略：
 **练习4.2** Bank冲突分析
 一个NPU有16个SRAM bank，采用交织存储，地址映射为 $Bank_{id} = addr \bmod 16$。现需要同时访问地址0x1000、0x1010、0x1020、0x1030，问：
 a) 是否存在bank冲突？
-b) 若改为 $Bank_{id} = (addr >> 4) \bmod 16$，结果如何？
+b) 若改为 $$Bank_{id} = (addr >> 4) \bmod 16$$，结果如何？
 c) 设计一个映射函数避免此类冲突
 
 <details>

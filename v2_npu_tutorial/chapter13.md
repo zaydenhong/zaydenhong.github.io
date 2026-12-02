@@ -327,7 +327,7 @@ $$C_{access}(p) = \sum_{i=1}^{N} f_i(p) \times T_{access}(i, loc(p))$$
 
 迁移决策基于成本收益分析：
 $$Benefit = T_{future} \times (C_{current} - C_{new}) - C_{migration}$$
-其中$C_{migration} = PageSize / B_{interconnect} + T_{TLB\_shootdown}$
+其中$$C_{migration} = PageSize / B_{interconnect} + T_{TLB\_shootdown}$$
 
 当Benefit > 0时触发迁移。典型的4KB页面迁移开销约100μs，需要累积足够的访问偏差才值得迁移。
 
@@ -526,8 +526,8 @@ indices = get_indices(sparse_grad)
 $$g_{quantized} = sign(g) \times \|g\|_2 \times Q(\frac{|g|}{\|g\|_2})$$
 
 其中Q为量化函数，如：
-- 1-bit SGD: $Q(x) = \{0,1\}$
-- TernGrad: $Q(x) = \{-1, 0, 1\}$
+- 1-bit SGD: $$Q(x) = \{0,1\}$$
+- TernGrad: $$Q(x) = \{-1, 0, 1\}$$
 - 自适应量化：根据梯度分布动态调整量化级别
 
 误差补偿机制：

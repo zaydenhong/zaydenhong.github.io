@@ -136,7 +136,7 @@ PE单元作为脉动阵列的基本计算单元，其正确性至关重要。每
 
 针对200 TOPS系统的典型配置（$32 \times 32$阵列），需要特别设计以下测试场景：
 
-- **完美对齐**：$M=K=N=32k$，其中$k \in \{1,2,3,4\}$
+- **完美对齐**：$M=K=N=32k$，其中$$k \in \{1,2,3,4\}$$
   验证理想情况下的性能和功能，这是性能评估的基准点。当维度完美对齐时，PE利用率接近100%，不需要padding，地址计算最简单。
 
 - **轻微非对齐**：$M=32k+1$，触发padding逻辑
@@ -161,7 +161,7 @@ PE单元作为脉动阵列的基本计算单元，其正确性至关重要。每
    - 全零矩阵：验证零值优化和特殊处理
    - 全一矩阵：验证累加器不溢出
    - 最大值矩阵：验证饱和逻辑
-   - 交替符号：$[+max, -max, +max, ...]$，最大动态范围
+   - 交替符号：$$[+max, -max, +max, ...]$$，最大动态范围
 
 3. **调试友好模式**：
    ```
@@ -964,39 +964,42 @@ class SRAMBankModel {
 不同的数据流模式对性能有显著影响：
 
 1. **Weight-Stationary (WS)**
-```
-优点：权重复用最大化，减少权重加载开销
-缺点：输入/输出数据流动开销大
 
-性能模型：
-T_ws = T_weight_load + T_compute + T_output_collect
-其中：
-- T_weight_load = P × (K/P) = K cycles
-- T_compute = M × N / P² × K cycles  
-- T_output_collect = M × N cycles
-```
+   ```
+   优点：权重复用最大化，减少权重加载开销
+   缺点：输入/输出数据流动开销大
+
+   性能模型：
+   T_ws = T_weight_load + T_compute + T_output_collect
+   其中：
+   - T_weight_load = P × (K/P) = K cycles
+   - T_compute = M × N / P² × K cycles
+   - T_output_collect = M × N cycles
+   ```
 
 2. **Output-Stationary (OS)**
-```
-优点：部分和保持在PE本地，减少累加开销
-缺点：权重和输入都需要流动
 
-性能模型：
-T_os = T_init + T_compute + T_writeback
-其中：
-- T_init = M × N / P² cycles
-- T_compute = K × max(M/P, N/P) cycles
-- T_writeback = M × N / P² cycles
-```
+   ```
+   优点：部分和保持在PE本地，减少累加开销
+   缺点：权重和输入都需要流动
+
+   性能模型：
+   T_os = T_init + T_compute + T_writeback
+   其中：
+   - T_init = M × N / P² cycles
+   - T_compute = K × max(M/P, N/P) cycles
+   - T_writeback = M × N / P² cycles
+   ```
 
 3. **Row-Stationary (RS)**
-```
-优点：平衡各种数据复用
-缺点：控制复杂度高
 
-性能模型需要考虑行级数据驻留：
-T_rs = Σ(T_row_compute[i]) for i in [0, M/P)
-```
+   ```
+   优点：平衡各种数据复用
+   缺点：控制复杂度高
+
+   性能模型需要考虑行级数据驻留：
+   T_rs = Σ(T_row_compute[i]) for i in [0, M/P)
+   ```
 
 **关键性能指标计算**
 
@@ -1019,9 +1022,9 @@ $$T_{actual} = T_{compute} + T_{memory} + T_{control} + T_{sync}$$
 
 其中：
 - $T_{compute} = \lceil \frac{M}{P} \rceil \times \lceil \frac{K}{P} \rceil \times \lceil \frac{N}{P} \rceil \times P$
-- $T_{memory} = T_{load\_A} + T_{load\_B} + T_{store\_C}$
+- $$T_{memory} = T_{load\_A} + T_{load\_B} + T_{store\_C}$$
 - $T_{control} = T_{config} + T_{schedule}$
-- $T_{sync} = T_{barrier} \times num\_syncs$
+- $$T_{sync} = T_{barrier} \times num\_syncs$$
 
 3. **有效利用率计算**
 
@@ -1164,7 +1167,7 @@ $$e_n = e_{n-1} + e_{mult,n} + e_{round,n}$$
 使用概率模型估计误差分布：
 - 假设量化误差服从均匀分布：$e \sim U(-\frac{\Delta}{2}, \frac{\Delta}{2})$
 - 累加N次后，根据中心极限定理：$e_{sum} \sim N(0, \frac{N\Delta^2}{12})$
-- 99.7%置信区间：$|e_{sum}| < 3\sigma = \frac{\sqrt{3N}\Delta}{2}$
+- 99.7%置信区间：$$\vert e_{sum}\vert  < 3\sigma = \frac{\sqrt{3N}\Delta}{2}$$
 
 ### 3.3 Corner Case测试
 

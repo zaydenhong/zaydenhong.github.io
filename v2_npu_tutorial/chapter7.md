@@ -525,14 +525,15 @@ $$\min \max_{t \in T} \sum_{v \in \text{Live}(t)} \text{Size}(v)$$
 双缓冲是隐藏内存访问延迟的经典技术，通过重叠计算与数据传输实现流水线并行。在TPU中，双缓冲的实现涉及三个关键组件：
 
 1. **缓冲区轮转机制**：
-```
-Buffer配置：A区（计算用） | B区（预取用） | C区（可选，三缓冲）
 
-时序安排：
-Cycle 0-99:   计算(A[0]) | DMA加载(B[1]) | 空闲
-Cycle 100-199: 计算(B[1]) | DMA加载(A[2]) | DMA存储(A[0]结果)
-Cycle 200-299: 计算(A[2]) | DMA加载(B[3]) | DMA存储(B[1]结果)
-```
+   ```
+   Buffer配置：A区（计算用） | B区（预取用） | C区（可选，三缓冲）
+
+   时序安排：
+   Cycle 0-99:   计算(A[0]) | DMA加载(B[1]) | 空闲
+   Cycle 100-199: 计算(B[1]) | DMA加载(A[2]) | DMA存储(A[0]结果)
+   Cycle 200-299: 计算(A[2]) | DMA加载(B[3]) | DMA存储(B[1]结果)
+   ```
 
 2. **同步原语设计**：
 - **生产者-消费者信号量**：确保数据准备就绪后才开始计算
@@ -569,7 +570,7 @@ Tiling策略的理论基础源于多面体模型（Polyhedral Model），它将�
 
 **多维Tiling参数空间的形式化定义**：
 
-对于广义的张量运算，我们定义一个n维的tiling参数向量$\vec{T} = (T_1, T_2, ..., T_n)$，其中每个$T_i$表示第i个维度的tile大小。以矩阵乘法$C_{M \times N} = A_{M \times K} \times B_{K \times N}$为例，完整的tiling参数空间包括：
+对于广义的张量运算，我们定义一个n维的tiling参数向量$$\vec{T} = (T_1, T_2, ..., T_n)$$，其中每个$T_i$表示第i个维度的tile大小。以矩阵乘法$C_{M \times N} = A_{M \times K} \times B_{K \times N}$为例，完整的tiling参数空间包括：
 
 1. **空间维度tiling**：
    - $T_M$：输出矩阵的行维度tile大小
@@ -613,8 +614,8 @@ $$T_{total} = T_{compute} + T_{memory} - T_{overlap}$$
 模型的精确度取决于对硬件特性的准确建模：
 
 其中：
-- $T_{compute} = \frac{M \times N \times K}{T_M \times T_N \times T_K} \times T_{tile\_compute}$
-- $T_{memory} = T_{load\_A} + T_{load\_B} + T_{store\_C}$
+- $$T_{compute} = \frac{M \times N \times K}{T_M \times T_N \times T_K} \times T_{tile\_compute}$$
+- $$T_{memory} = T_{load\_A} + T_{load\_B} + T_{store\_C}$$
 - $T_{overlap}$：计算与数据传输的重叠时间
 
 详细的内存访问时间建模：
@@ -634,7 +635,7 @@ $$BW_{eff} = BW_{peak} \times \eta_{pattern} \times \eta_{conflict}$$
 - **连续访问（Sequential）**：$\eta_{pattern} = 0.95-1.0$，充分利用突发传输
 - **跨步访问（Strided）**：$\eta_{pattern} = \frac{1}{1 + \alpha \cdot stride}$，$\alpha$是惩罚系数
 - **随机访问（Random）**：$\eta_{pattern} = 0.1-0.3$，严重影响性能
-- **块访问（Block）**：$\eta_{pattern} = \frac{block\_size}{block\_size + gap\_size}$
+- **块访问（Block）**：$$\eta_{pattern} = \frac{block\_size}{block\_size + gap\_size}$$
 
 **Bank冲突分析**：
 Bank冲突发生条件：多个并发访问映射到同一bank
@@ -952,8 +953,8 @@ Winograd优势条件：
 
 **深度可分离卷积（Depthwise Separable）**：
 分解为depthwise和pointwise两步：
-1. Depthwise：$Y_{dw} = X *_{dw} W_{dw}$，每个通道独立卷积
-2. Pointwise：$Y = Y_{dw} *_{1×1} W_{pw}$，1×1卷积混合通道
+1. Depthwise：$$Y_{dw} = X *_{dw} W_{dw}$$，每个通道独立卷积
+2. Pointwise：$$Y = Y_{dw} *_{1×1} W_{pw}$$，1×1卷积混合通道
 
 映射策略：
 - Depthwise：将通道映射到不同PE
@@ -990,7 +991,7 @@ $$Y_g = X_g * W_g, \quad g \in [0, G)$$
 2. **矩阵乘法映射核心公式**：
    - 脉动阵列利用率：$U = \frac{\min(T_M, SA_M) \times \min(T_N, SA_N)}{SA_M \times SA_N}$
    - 数据重用度：$R = \frac{2MNK}{MK + KN + MN}$
-   - 带宽需求：$BW = \frac{\text{Data\_Movement}}{\text{Compute\_Time}}$
+   - 带宽需求：$$BW = \frac{\text{Data\_Movement}}{\text{Compute\_Time}}$$
 
 3. **卷积优化策略选择**：
    - Im2col：通用但内存开销大，适合标准卷积

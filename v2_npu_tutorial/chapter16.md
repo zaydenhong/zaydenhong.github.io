@@ -372,7 +372,7 @@ $$\text{实际算力} = \text{频率} \times \text{MAC单元数} \times \text{�
 
 1. **nvfp4 (E2M1)精度验证**：
    - 数值范围：$[-6, 6]$ with gradual underflow
-   - 相对误差：$\epsilon_{rel} = \frac{|y_{nvfp4} - y_{fp32}|}{|y_{fp32}|} < 0.01$
+   - 相对误差：$$\epsilon_{rel} = \frac{\vert y_{nvfp4} - y_{fp32}\vert }{\vert y_{fp32}\vert } < 0.01$$
    - 累积误差分析：在1000次MAC操作后$\epsilon_{acc} < 0.05$
    - 动态范围调整：指数偏置自适应
 
