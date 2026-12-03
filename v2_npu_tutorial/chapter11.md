@@ -1213,7 +1213,7 @@ I3:          IF ID  RR  -   -   -   EX1 EX2 EX3 WB
 
 *Hint*：计算各工作点的能效比（TOPS/W）。
 
-<details>
+<details markdown="1">
 <summary>参考答案</summary>
 
 各工作点能效分析：
